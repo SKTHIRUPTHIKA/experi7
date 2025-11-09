@@ -1,0 +1,69 @@
+class InvalidATMPinException extends Exception {
+    public InvalidATMPinException(String message) {
+        super(message);
+    }
+}
+
+// Custom Exception for Insufficient Balance
+class NoCashException extends Exception {
+    public NoCashException(String message) {
+        super(message);
+    }
+}
+
+// Account Class
+class Account {
+    private String name;
+    private double balance;
+    private int atmPin;
+
+    // Parameterized Constructor
+    public Account(String name, double balance, int atmPin) {
+        this.name = name;
+        this.balance = balance;
+        this.atmPin = atmPin;
+    }
+
+    // Method to check ATM Pin
+    public void checkPin(int enteredPin) throws InvalidATMPinException {
+        if (this.atmPin != enteredPin) {
+            throw new InvalidATMPinException("Invalid ATM Pin! Access Denied.");
+        } else {
+            System.out.println("PIN Verified Successfully!");
+        }
+    }
+
+    // Method to withdraw money
+    public void withdraw(double amount) throws NoCashException {
+        if (amount > balance) {
+            throw new NoCashException("Insufficient Balance! Transaction Failed.");
+        } else {
+            balance -= amount;
+            System.out.println("Withdrawal Successful! Remaining Balance: ₹" + balance);
+        }
+    }
+}
+
+// Main Class
+public class Main {
+    public static void main(String[] args) {
+        // Create an Account object
+        Account acc = new Account("John Doe", 5000.0, 1234);
+
+        try {
+            // Step 1: Verify ATM Pin
+            acc.checkPin(1234); // Change to wrong pin (e.g., 1111) to test exception
+
+            // Step 2: Withdraw Money
+            acc.withdraw(2000);  // Valid
+            acc.withdraw(4000);  // Will trigger NoCashException
+
+        } catch (InvalidATMPinException e) {
+            System.out.println("Error: " + e.getMessage());
+        } catch (NoCashException e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("Thank you for banking with us!");
+        }
+    }
+}
